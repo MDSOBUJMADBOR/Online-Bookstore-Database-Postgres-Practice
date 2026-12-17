@@ -76,20 +76,21 @@ VALUES
 
 
 
-<!-- -- 1. Display all students and their phone numbers. If phone is NULL, show 'Not Provided'. -->
+
+-- 1. Display all students and their phone numbers. If phone is NULL, show 'Not Provided'.
 SELECT student_id,first_name,last_name,COALESCE(phone, 'Not Provided') as phone from students
 
-<!-- -- 2. Show all courses ordered by price (highest to lowest), limit 5. -->
+-- 2. Show all courses ordered by price (highest to lowest), limit 5.
 SELECT  * FROM courses
 ORDER BY price DESC LIMIT 5;
 
-<!-- -- 3. Display courses for page 2, assuming 3 courses per page. -->
+-- 3. Display courses for page 2, assuming 3 courses per page.
 select * from courses limit 3 offset 3;
 
-<!-- -- 4. Update the price of all courses in the Programming category by increasing it 10%. -->
+-- 4. Update the price of all courses in the Programming category by increasing it 10%.
 select * from courses
 update courses set price = price * 1.10 where category = 'Programming';
 
-<!-- -- 5. Delete all enrollment records where progress_percentage is NULL. -->
+-- 5. Delete all enrollment records where progress_percentage is NULL.
 select * from enrollments
 delete from enrollments where progress_percentage is null
