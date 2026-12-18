@@ -94,3 +94,56 @@ update courses set price = price * 1.10 where category = 'Programming';
 -- 5. Delete all enrollment records where progress_percentage is NULL.
 select * from enrollments
 delete from enrollments where progress_percentage is null
+
+
+
+
+
+-- 6. Find the total paid amount per course category using GROUP BY.
+SELECT
+    c.category,
+    SUM(e.paid_amount) AS total_paid
+FROM courses c
+INNER JOIN enrollments e
+ON c.course_id = e.course_id
+GROUP BY c.category;
+
+
+-- 7. Show course categories where the average course price is greater than 60 using HAVING.
+select category,avg(price) as average_price from courses 
+group by category
+having avg(price) > 60
+
+
+-- 8. Count how many students are enrolled in each course.
+select c.course_id,c.course_title,count(e.student_id) as total_students from courses as c
+left join enrollments as e 
+on c.course_id = e.course_id 
+group by c.course_id,c.course_title
+
+
+-- 9. Explain what happens if you try to insert an enrollment with a student_id that does not exist.
+INSERT INTO enrollments
+(enrollment_id, student_id, course_id, enrollment_date, progress_percentage, paid_amount)
+VALUES
+(16, 100, 1, '2023-06-10', 50, 49.99);
+
+
+-- 10. Display student full name, course title, and paid amount using INNER JOIN.
+SELECT
+    CONCAT(s.first_name, ' ', s.last_name) AS student_name,
+    c.course_title,
+    e.paid_amount
+FROM enrollments e
+INNER JOIN students s
+ON e.student_id = s.student_id
+INNER JOIN courses c
+ON e.course_id = c.course_id;
+
+
+
+
+
+
+
+https://chatgpt.com/c/6b2373ea-24d0-83e8-975d-b52168f01427
